@@ -6,9 +6,9 @@
         type="text"
         :value="fontStore.character"
         @input="fontStore.setCharacter(($event.target as HTMLInputElement).value)"
-        placeholder="Enter text..."
-        maxlength="20"
-        class="bg-charcoal border border-dimgrey rounded px-4 py-3 font-sans text-snow text-xl focus:border-lime focus:outline-none transition-colors"
+        placeholder="A"
+        maxlength="1"
+        class="bg-charcoal border border-dimgrey rounded px-4 py-3 font-sans text-snow text-xl text-center focus:border-lime focus:outline-none transition-colors"
       />
     </div>
 
