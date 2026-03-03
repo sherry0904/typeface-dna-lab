@@ -12,16 +12,18 @@
     <div class="flex flex-1 overflow-hidden">
 
       <!-- Left: High-Fashion Magazine Spread -->
-      <section class="relative flex-1 overflow-hidden flex flex-col items-center justify-center bg-[#EAEAEA]">
-        <img
-          src="/fashion-bg.png"
-          alt="Fashion magazine spread"
-          class="absolute inset-0 w-full h-full object-cover opacity-60"
-        />
+      <section class="relative flex-1 overflow-hidden flex flex-col items-center justify-center bg-gradient-to-br from-[#EAEAEA] via-[#CCCCCC] to-[#999999]">
+        <!-- Luxury overlay lighting -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+        
         <div class="relative z-10 text-center flex flex-col items-center gap-4">
           <p class="font-mono text-[#111] text-[10px] tracking-[0.4em] uppercase">Spring / Summer Issue</p>
-          <h2 class="font-sans font-thin text-[#111] tracking-tight"
-              style="font-size: clamp(4rem, 8vw, 9rem); line-height: 0.9;">
+          <h2 class="font-sans text-[#111] tracking-tight transition-all duration-300"
+              :style="{
+                fontSize: 'clamp(4rem, 8vw, 9rem)',
+                lineHeight: '0.9',
+                fontVariationSettings: fontStore.fontVariationSettings
+              }">
             VOGUE
           </h2>
           <p class="font-mono text-[#333] text-xs tracking-[0.25em] uppercase mt-2">
@@ -49,10 +51,13 @@
           <div class="mx-auto mt-4 w-24 h-5 bg-dimgrey rounded-full" />
 
           <!-- App content -->
-          <div class="flex flex-col gap-8 px-8 pt-8">
+          <div class="flex flex-col gap-8 px-8 pt-8 relative z-20">
             <div class="flex flex-col gap-1">
               <span class="font-mono text-guide text-xs">Your Balance</span>
-              <span class="font-sans font-bold text-lime text-4xl tracking-tight">$24,590.00</span>
+              <span class="font-sans text-lime text-4xl tracking-tight transition-all duration-300"
+                    :style="{ fontVariationSettings: fontStore.fontVariationSettings }">
+                $24,590.00
+              </span>
             </div>
 
             <!-- Quick actions -->
@@ -72,7 +77,8 @@
               <div v-for="tx in transactions" :key="tx.name"
                    class="flex justify-between items-center py-3 border-b border-dimgrey/50">
                 <div class="flex flex-col">
-                  <span class="font-sans text-snow text-sm">{{ tx.name }}</span>
+                  <span class="font-sans text-snow text-sm transition-all duration-300"
+                        :style="{ fontVariationSettings: fontStore.fontVariationSettings }">{{ tx.name }}</span>
                   <span class="font-mono text-guide text-[10px]">{{ tx.date }}</span>
                 </div>
                 <span :class="tx.amount.startsWith('+') ? 'text-lime' : 'text-snow/60'"
@@ -91,9 +97,13 @@
 </template>
 
 <script setup lang="ts">
+import { useFontStore } from '~/stores/fontStore'
+
 useHead({
   title: 'In-Situ — Typeface DNA Lab',
 })
+
+const fontStore = useFontStore()
 
 const actions = ['Send', 'Receive', 'Invest']
 const transactions = [
