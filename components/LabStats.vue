@@ -12,23 +12,20 @@
     </dl>
 
     <div class="mt-2 border-t border-dimgrey pt-4 flex flex-col gap-2">
-      <div class="flex justify-between">
-        <span class="font-mono text-guide text-[10px] uppercase">Units Per Em</span>
-        <span class="font-mono text-snow text-[10px]">1000</span>
+      <div class="flex justify-between items-center">
+        <span class="font-mono text-guide text-[10px] uppercase">Axis Hash</span>
+        <span class="font-mono text-lime text-[10px] break-all text-right ml-2">{{ axisHash }}</span>
       </div>
       <div class="flex justify-between">
-        <span class="font-mono text-guide text-[10px] uppercase">Weight</span>
-        <span class="font-mono text-lime text-[10px]">{{ fontStore.weight }}</span>
-      </div>
-      <div class="flex justify-between">
-        <span class="font-mono text-guide text-[10px] uppercase">Opt. Size</span>
-        <span class="font-mono text-lime text-[10px]">{{ fontStore.opticalSizeLabel }}</span>
+        <span class="font-mono text-guide text-[10px] uppercase">Status</span>
+        <span class="font-mono text-snow text-[10px]">{{ fontStore.isAnimating ? 'DYNAMIC' : 'STATIC' }}</span>
       </div>
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useFontStore } from '~/stores/fontStore'
 
 const fontStore = useFontStore()
@@ -39,6 +36,9 @@ const stats = [
   { label: 'Cap Height', value: '700 u' },
   { label: 'X-Height', value: '520 u' },
   { label: 'Baseline', value: '0 u' },
-  { label: 'Line Gap', value: '0 u' },
 ]
+
+const axisHash = computed(() => {
+  return `W${fontStore.weight}D${fontStore.width}O${fontStore.opticalSize}G${fontStore.grade}S${fontStore.slant}`.replace(/\./g, '')
+})
 </script>

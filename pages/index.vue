@@ -37,7 +37,7 @@
 
     <!-- Bottom footer -->
     <footer class="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-guide text-[10px] tracking-widest uppercase">
-      Electric Lime · Deep Charcoal · Inter · Roboto Mono
+      Electric Lime · Deep Charcoal · Roboto Flex · Roboto Mono
     </footer>
   </main>
 </template>

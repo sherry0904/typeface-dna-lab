@@ -18,9 +18,11 @@
 
     <!-- Main 3-column layout -->
     <div class="relative z-10 flex flex-1 overflow-hidden">
-      <!-- Left: Stats panel -->
+      <!-- Left: Stats panel (ClientOnly to prevent SSR hydration mismatch) -->
       <div class="flex items-center p-8">
-        <LabStats />
+        <ClientOnly>
+          <LabStats />
+        </ClientOnly>
       </div>
 
       <!-- Centre: Canvas -->

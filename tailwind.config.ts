@@ -18,8 +18,8 @@ export default {
         dimgrey: '#333333',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Roboto Mono', 'monospace'],
+        sans: ['"Roboto Flex"', 'Inter', 'sans-serif'],
+        mono: ['"Roboto Mono"', 'monospace'],
       },
       boxShadow: {
         'lime-glow': '0 0 20px 4px rgba(204, 255, 0, 0.5)',
