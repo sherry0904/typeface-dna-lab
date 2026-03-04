@@ -10,19 +10,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: '#121212',
-        lime: '#CCFF00',
-        snow: '#FFFFFF',
-        panel: '#1a1a1a',
-        guide: '#666666',
-        dimgrey: '#333333',
+        // Playful Pastel Palette
+        cream: '#FDFAF5',       // Pure, warm cream base
+        peach: '#FFAE9D',       // Vibrant pastel peach
+        babyblue: '#A3D2FA',    // Soft baby blue
+        vanilla: '#FFD966',     // Warm vanilla yellow
+        mint: '#A0E8AF',        // Fresh mint green
+        charcoal: '#2D2D2D',    // Soft black for text
+        offwhite: '#FFFFFF',    // Highlights
       },
       fontFamily: {
         sans: ['"Roboto Flex"', 'Inter', 'sans-serif'],
         mono: ['"Roboto Mono"', 'monospace'],
       },
       boxShadow: {
-        'lime-glow': '0 0 20px 4px rgba(204, 255, 0, 0.5)',
+        // Pastel Claymorphism Box Shadows (calculated against #FDFAF5 cream)
+        'clay-panel': '12px 12px 24px #e5e0d8, -12px -12px 24px #ffffff',
+        'clay-pressed': 'inset 6px 6px 12px #e5e0d8, inset -6px -6px 12px #ffffff',
+        'clay-btn': '6px 6px 12px #e5e0d8, -6px -6px 12px #ffffff',
+      },
+      transitionTimingFunction: {
+        // Custom spring/bouncy curve
+        'bouncy': 'cubic-bezier(0.47, 1.64, 0.41, 0.8)',
       },
     },
   },
