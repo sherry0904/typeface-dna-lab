@@ -1,86 +1,80 @@
 <template>
-  <aside class="flex flex-col gap-4 p-5 bg-cream/80 backdrop-blur-md rounded-3xl shadow-clay-panel w-60 shrink-0">
+  <div class="flex flex-col h-full bg-cream/80 backdrop-blur-md rounded-3xl shadow-clay-panel p-8 overflow-y-auto">
     
     <!-- T-DNA Code Display -->
-    <div class="text-center">
-      <p class="text-xs font-bold text-charcoal/40 uppercase tracking-widest mb-2">Your T-DNA</p>
+    <div class="text-center mb-6">
+      <p class="text-xs font-bold text-charcoal/40 uppercase tracking-widest mb-4">Your T-DNA</p>
       
-      <!-- Progressive code reveal -->
-      <div class="flex justify-center gap-1.5 mb-2">
-        <span v-for="(code, i) in displayCodes" :key="i"
-              class="w-12 h-12 rounded-xl flex items-center justify-center text-xl font-black transition-all duration-700"
-              :class="code === '?' ? 'bg-charcoal/5 text-charcoal/20' : 'text-white shadow-clay-btn'"
-              :style="code !== '?' ? { backgroundColor: codeColors[i], transform: 'scale(1)', animation: justRevealed === i ? 'popIn 0.5s cubic-bezier(0.34,1.56,0.64,1)' : 'none' } : { transform: 'scale(0.85)' }">
+      <!-- Big T-DNA Code Badges -->
+      <div class="flex justify-center gap-3 mb-4">
+        <span v-for="(code, i) in tDNACodes" :key="i"
+              class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black text-white shadow-clay-btn"
+              :style="{ 
+                backgroundColor: codeColors[i], 
+                animation: `popReveal 0.6s ${i * 0.12}s both cubic-bezier(0.34, 1.56, 0.64, 1)` 
+              }">
           {{ code }}
         </span>
       </div>
 
-      <!-- Personality title -->
-      <Transition name="fade-up">
-        <p v-if="allAnswered" class="text-lg font-extrabold" :style="{ color: profileColor }">
-          {{ profile.title }}
-        </p>
-        <p v-else class="text-xs font-mono text-charcoal/30 tracking-wider animate-pulse">
-          ⟨ ANALYZING... ⟩
-        </p>
-      </Transition>
+      <!-- Personality Title -->
+      <h2 class="text-3xl font-black text-charcoal mb-1" style="animation: fadeUp 0.8s 0.6s both ease-out">
+        {{ profile.title }}
+      </h2>
+      <p class="text-sm text-charcoal/40 font-bold" style="animation: fadeUp 0.8s 0.8s both ease-out">T-DNA: {{ tDNACode }}</p>
     </div>
 
     <!-- Personality Description -->
-    <Transition name="fade-up">
-      <div v-if="allAnswered" class="bg-white/50 rounded-2xl p-4 shadow-clay-pressed">
-        <p class="text-sm text-charcoal/70 leading-relaxed font-medium">
-          {{ profile.description }}
-        </p>
-      </div>
-      <div v-else class="bg-white/30 rounded-2xl p-4 flex flex-col gap-2">
-        <div class="h-2.5 bg-charcoal/5 rounded-full w-full animate-pulse"></div>
-        <div class="h-2.5 bg-charcoal/5 rounded-full w-4/5 animate-pulse"></div>
-        <div class="h-2.5 bg-charcoal/5 rounded-full w-3/5 animate-pulse"></div>
-        <p class="text-xs text-charcoal/25 text-center mt-1">完成測驗後揭曉 ✨</p>
-      </div>
-    </Transition>
+    <div class="bg-white/50 rounded-2xl p-5 shadow-clay-pressed mb-5" style="animation: fadeUp 0.8s 1s both ease-out">
+      <p class="text-base text-charcoal/70 leading-relaxed font-medium">
+        {{ profile.description }}
+      </p>
+    </div>
 
     <!-- Best Role -->
-    <Transition name="fade-up">
-      <div v-if="allAnswered" class="text-center">
-        <p class="text-xs font-bold text-charcoal/40 uppercase tracking-widest mb-1">最適角色</p>
-        <p class="text-sm font-bold text-charcoal/80 leading-relaxed">
-          {{ profile.role }}
-        </p>
-      </div>
-    </Transition>
+    <div class="text-center mb-5" style="animation: fadeUp 0.8s 1.2s both ease-out">
+      <p class="text-xs font-bold text-charcoal/40 uppercase tracking-widest mb-2">最適合的排版角色</p>
+      <p class="text-base font-bold text-charcoal/80 leading-relaxed">
+        {{ profile.role }}
+      </p>
+    </div>
 
-    <!-- Axis Values -->
-    <div class="flex flex-col gap-2.5 pt-3 border-t border-charcoal/10">
-      <div v-for="axis in axes" :key="axis.label" class="flex justify-between items-center">
-        <span class="text-xs font-mono text-charcoal/40 uppercase tracking-wider">{{ axis.label }}</span>
-        <span class="text-xs font-mono font-bold transition-all duration-300" :style="{ color: axis.color }">{{ axis.value }}</span>
+    <!-- Axis Values Grid -->
+    <div class="grid grid-cols-2 gap-3 mb-5" style="animation: fadeUp 0.8s 1.4s both ease-out">
+      <div v-for="axis in axes" :key="axis.label" 
+           class="bg-white/40 rounded-xl p-3 flex flex-col items-center gap-1">
+        <span class="text-[10px] font-mono text-charcoal/40 uppercase tracking-wider">{{ axis.label }}</span>
+        <span class="text-lg font-black" :style="{ color: axis.color }">{{ axis.value }}</span>
       </div>
     </div>
 
-    <!-- Share Button -->
-    <Transition name="fade-up">
-      <NuxtLink v-if="allAnswered" to="/insitu" 
-        class="w-full py-3.5 mt-2 bg-peach rounded-2xl shadow-clay-btn text-white font-extrabold text-sm tracking-widest text-center
+    <!-- Action Buttons -->
+    <div class="mt-auto flex flex-col gap-3" style="animation: fadeUp 0.8s 1.6s both ease-out">
+      <NuxtLink to="/insitu" 
+        class="w-full py-4 bg-peach rounded-2xl shadow-clay-btn text-white font-extrabold text-base tracking-widest text-center
                transition-all duration-500 ease-bouncy hover:-translate-y-1 hover:shadow-clay-panel 
                active:translate-y-1 active:scale-95 active:shadow-clay-pressed uppercase block">
-        查看身分卡 →
+        🎴 查看身分卡 →
       </NuxtLink>
-    </Transition>
-  </aside>
+      
+      <button @click="$emit('restart')"
+        class="w-full py-3 rounded-2xl bg-charcoal/5 text-charcoal/50 font-bold text-sm tracking-wider
+               hover:bg-charcoal/10 transition-all">
+        🔄 重新測驗
+      </button>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useFontStore } from '~/stores/fontStore'
 
-const props = defineProps<{
-  answeredCount: number
+defineEmits<{
+  (e: 'restart'): void
 }>()
 
 const fontStore = useFontStore()
-const justRevealed = ref(-1)
 
 const codeColors = ['#FFAE9D', '#A3D2FA', '#A0E8AF', '#FFD966']
 
@@ -91,52 +85,29 @@ const tDNACodes = computed(() => [
   fontStore.opticalSize > 76 ? 'D' : 'T',
 ])
 
-const displayCodes = computed(() => {
-  return tDNACodes.value.map((code, i) => i < props.answeredCount ? code : '?')
-})
-
-const allAnswered = computed(() => props.answeredCount >= 4)
-
-watch(() => props.answeredCount, (newVal, oldVal) => {
-  if (newVal > oldVal) {
-    justRevealed.value = newVal - 1
-    setTimeout(() => { justRevealed.value = -1 }, 600)
-  }
-})
-
-const profileColor = computed(() => {
-  const code = tDNACodes.value.join('')
-  const colors: Record<string, string> = {
-    'LCRT': '#A0E8AF', 'LCRD': '#FFAE9D', 'LCIT': '#A3D2FA', 'LCID': '#FFD966',
-    'LERT': '#A0E8AF', 'LERD': '#FFAE9D', 'LEIT': '#A3D2FA', 'LEID': '#FFD966',
-    'BCRT': '#A0E8AF', 'BCRD': '#FFAE9D', 'BCIT': '#A3D2FA', 'BCID': '#FFD966',
-    'BERT': '#A0E8AF', 'BERD': '#FFAE9D', 'BEIT': '#A3D2FA', 'BEID': '#FFD966',
-  }
-  return colors[code] || '#FFAE9D'
-})
+const tDNACode = computed(() => tDNACodes.value.join(''))
 
 const profiles: Record<string, { title: string; description: string; role: string }> = {
-  'LCRT': { title: '角落生物保護協會', description: '你就像內文裡的標點符號，不張揚卻不可或缺。你極度需要個人空間，總是默默觀察一切。', role: '條款合約的附註小字' },
-  'LCRD': { title: '毒舌小透明', description: '平時在群體中幾乎隱形，但只要一開口，精準的洞察力與銳利的措辭總能一針見血戳破盲點。', role: '電影海報底部的影評引言' },
-  'LCIT': { title: '隨風搖曳的小草', description: '邊緣且充滿行動力，但往往因為太好說話而跟著別人的節奏跑。你的彈性是你最大的武器。', role: '服飾型錄旁邊的法語草寫裝飾' },
-  'LCID': { title: '焦慮的鍵盤俠', description: '神經質的極致。你的思緒轉得極快，對細節有著病態的執著，喜歡在自己的小天地裡發號施令。', role: '當代藝術展裡的展品敘述' },
-  'LERT': { title: '隨和的背景音', description: '四海之內皆兄弟，脾氣好到近乎沒有底線。你就像白噪音，有你在大家都覺得很放鬆。', role: '咖啡廳菜單的品項名稱' },
-  'LERD': { title: '裝熟的觀察家', description: '看似跟誰都能聊上兩句，但內心其實一直冷靜地為每個人打分數。社交距離很廣，但防備心很重。', role: '精品雜誌的跨頁大標題' },
-  'LEIT': { title: '無害的派對動物', description: '永遠充滿活力，到處亂場，但因為個性太過圓滑，從來不會得罪人。你是群體裡的潤滑劑。', role: '音樂祭海報上的演出陣容名單' },
-  'LEID': { title: '高調的空殼', description: '極度張狂、極度搶眼，但如果深究細節會發現你其實沒想那麼多。你是天生的焦點製造機。', role: '八卦雜誌的爆料斗大標題' },
-  'BCRT': { title: '無聲的壓迫感', description: '話不多，但只要你一出現，周圍的空氣就會瞬間凝結。極度內斂，卻散發著不容質疑的穩重感。', role: '金融財報上的最終警告標語' },
-  'BCRD': { title: '冷酷霸道總裁', description: '精明幹練，領地意識極強。你說話字字珠璣，銳利且不留情面，是天生的決策者。', role: '跨國企業的品牌 Logotype' },
-  'BCIT': { title: '悶葫蘆野馬', description: '平時看著悶聲不響，但其實是個行動派。一旦鎖定目標，爆發力與執行力會讓周圍的人大吃一驚。', role: '跑車廣告上的性能數據' },
-  'BCID': { title: '致命狙擊手', description: '極端內斂卻又極度衝動。你總是能在混亂中找到最致命的切入點，然後一擊必殺。', role: '驚悚電影的副標題' },
-  'BERT': { title: '溫暖的神木', description: '氣場溫和強大，是所有人最想依靠的對象。你心胸寬大，總是穩穩地罩著身邊的人。', role: '童書繪本的書名標題' },
-  'BERD': { title: '權威演說家', description: '天生的意見領袖。你喜歡廣泛交友，說話極具煽動力與邏輯，永遠是舞台上最亮眼的人。', role: '政治人物競選海報的主視覺' },
-  'BEIT': { title: '爽朗的破冰船', description: '熱情奔放，行動力破表！你不拘小節，走到哪裡都能立刻炒熱氣氛，是最佳的活動發起人。', role: '運動品牌 SALE 的動態字樣' },
-  'BEID': { title: '毀滅系自走砲', description: '最粗、最寬、最斜、最銳利。你是絕對的瘋子，毫無顧忌地橫衝直撞，打破所有常規。', role: '重金屬搖滾樂團的專輯封面' },
+  'LCRT': { title: '角落生物保護協會', description: '你就像內文裡的標點符號，不張揚卻不可或缺。你極度需要個人空間，總是默默觀察一切。', role: '條款合約的附註小字（負責守護真相與底線）' },
+  'LCRD': { title: '毒舌小透明', description: '平時在群體中幾乎隱形，但只要一開口，精準的洞察力與銳利的措辭總能一針見血戳破盲點。', role: '電影海報底部的影評引言（字體雖小，殺傷力極大）' },
+  'LCIT': { title: '隨風搖曳的小草', description: '邊緣且充滿行動力，但往往因為太好說話而跟著別人的節奏跑。你的彈性是你最大的武器。', role: '服飾型錄旁邊的法語草寫裝飾（負責營造氛圍）' },
+  'LCID': { title: '焦慮的鍵盤俠', description: '神經質的極致。你的思緒轉得極快，對細節有著病態的執著，喜歡在自己的小天地裡發號施令。', role: '當代藝術展裡的展品敘述（看不懂但覺得很厲害）' },
+  'LERT': { title: '隨和的背景音', description: '四海之內皆兄弟，脾氣好到近乎沒有底線。你就像白噪音，有你在大家都覺得很放鬆。', role: '咖啡廳菜單的品項名稱（溫柔地佔據每一頁）' },
+  'LERD': { title: '裝熟的觀察家', description: '看似跟誰都能聊上兩句，但內心其實一直冷靜地為每個人打分數。社交距離很廣，但防備心很重。', role: '精品雜誌的跨頁大標題（華麗外放，但不可褻玩）' },
+  'LEIT': { title: '無害的派對動物', description: '永遠充滿活力，到處亂場，但因為個性太過圓滑，從來不會得罪人。你是群體裡的潤滑劑。', role: '音樂祭海報上的演出陣容名單（熱鬧、動感、塞滿滿）' },
+  'LEID': { title: '高調的空殼', description: '極度張狂、極度搶眼，但如果深究細節會發現你其實沒想那麼多。你是天生的焦點製造機。', role: '八卦雜誌的爆料斗大標題（吸睛第一，內容再說）' },
+  'BCRT': { title: '無聲的壓迫感', description: '話不多，但只要你一出現，周圍的空氣就會瞬間凝結。極度內斂，卻散發著不容質疑的穩重感。', role: '金融財報上的最終警告標語（絕對的信任與威嚴）' },
+  'BCRD': { title: '冷酷霸道總裁', description: '精明幹練，領地意識極強。你說話字字珠璣，銳利且不留情面，是天生的決策者。', role: '跨國企業的品牌 Logotype（權威、冷靜、價值連城）' },
+  'BCIT': { title: '悶葫蘆野馬', description: '平時看著悶聲不響，但其實是個行動派。一旦鎖定目標，爆發力與執行力會讓周圍的人大吃一驚。', role: '跑車廣告上的性能數據（滿滿的力量準備釋放）' },
+  'BCID': { title: '致命狙擊手', description: '極端內斂卻又極度衝動。你總是能在混亂中找到最致命的切入點，然後一擊必殺。', role: '驚悚電影的副標題（充滿壓迫感的神祕襲擊）' },
+  'BERT': { title: '溫暖的神木', description: '氣場溫和強大，是所有人最想依靠的對象。你心胸寬大，總是穩穩地罩著身邊的人。', role: '童書繪本的書名標題（給人滿滿的安全感）' },
+  'BERD': { title: '權威演說家', description: '天生的意見領袖。你喜歡廣泛交友，說話極具煽動力與邏輯，永遠是舞台上最亮眼的人。', role: '政治人物競選海報的主視覺（大聲、清晰、說服力十足）' },
+  'BEIT': { title: '爽朗的破冰船', description: '熱情奔放，行動力破表！你不拘小節，走到哪裡都能立刻炒熱氣氛，是最佳的活動發起人。', role: '運動品牌 SALE 大特價的動態字樣（充滿力量與煽動感）' },
+  'BEID': { title: '毀滅系自走砲', description: '最粗、最寬、最斜、最銳利。你是絕對的瘋子，毫無顧忌地橫衝直撞，打破所有常規。', role: '重金屬搖滾樂團的專輯封面（要多狂有多狂）' },
 }
 
 const profile = computed(() => {
-  const code = tDNACodes.value.join('')
-  return profiles[code] || { title: '分析中...', description: '移動右側的滑桿來揭曉你的字體性格！', role: '—' }
+  return profiles[tDNACode.value] || { title: '未知人格', description: '—', role: '—' }
 })
 
 const axes = computed(() => [
@@ -148,17 +119,14 @@ const axes = computed(() => [
 </script>
 
 <style scoped>
-@keyframes popIn {
-  0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
-  60% { transform: scale(1.2) rotate(3deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+@keyframes popReveal {
+  0% { opacity: 0; transform: scale(0.3) rotateY(90deg); }
+  60% { opacity: 1; transform: scale(1.15) rotateY(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotateY(0deg); }
 }
 
-.fade-up-enter-active {
-  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.fade-up-enter-from {
-  opacity: 0;
-  transform: translateY(15px);
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 </style>
