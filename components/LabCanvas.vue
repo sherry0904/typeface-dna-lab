@@ -1,51 +1,41 @@
 <template>
-  <div class="relative w-full h-full flex items-center justify-center overflow-hidden lab-canvas-root">
-    <!-- Horizontal guide lines -->
+  <div ref="canvasRef" class="relative w-full h-full flex items-center justify-center overflow-hidden">
+    <!-- Subtle guide lines (pastel style) -->
     <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ascender -->
-      <line
-        x1="0" :y1="ascenderY" x2="100%" :y2="ascenderY"
-        stroke="#555555" stroke-width="1" stroke-dasharray="6 6" opacity="0.5"
+      <line x1="0" :y1="ascenderY" x2="100%" :y2="ascenderY"
+        stroke="#E8D6C4" stroke-width="1" stroke-dasharray="6 6" opacity="0.6"
       />
-      <!-- Cap Height -->
-      <line
-        x1="0" :y1="capHeightY" x2="100%" :y2="capHeightY"
-        stroke="#555555" stroke-width="1" stroke-dasharray="6 6" opacity="0.5"
+      <line x1="0" :y1="capHeightY" x2="100%" :y2="capHeightY"
+        stroke="#E8D6C4" stroke-width="1" stroke-dasharray="6 6" opacity="0.6"
       />
-      <!-- X-height -->
-      <line
-        x1="0" :y1="xheightY" x2="100%" :y2="xheightY"
-        stroke="#555555" stroke-width="1" stroke-dasharray="6 6"
+      <line x1="0" :y1="xheightY" x2="100%" :y2="xheightY"
+        stroke="#D4BFA8" stroke-width="1" stroke-dasharray="6 6" opacity="0.7"
       />
-      <!-- Baseline -->
-      <line
-        x1="0" :y1="baselineY" x2="100%" :y2="baselineY"
-        stroke="#555555" stroke-width="1" stroke-dasharray="6 6"
+      <line x1="0" :y1="baselineY" x2="100%" :y2="baselineY"
+        stroke="#D4BFA8" stroke-width="1" stroke-dasharray="6 6" opacity="0.7"
       />
-      <!-- Descender -->
-      <line
-        x1="0" :y1="descenderY" x2="100%" :y2="descenderY"
-        stroke="#555555" stroke-width="1" stroke-dasharray="6 6" opacity="0.5"
+      <line x1="0" :y1="descenderY" x2="100%" :y2="descenderY"
+        stroke="#E8D6C4" stroke-width="1" stroke-dasharray="6 6" opacity="0.6"
       />
 
-      <!-- Guide labels -->
-      <text :x="8" :y="ascenderY - 6" fill="#666666" opacity="0.6" font-family="Roboto Mono, monospace" font-size="10">ASCENDER</text>
-      <text :x="8" :y="capHeightY - 6" fill="#666666" opacity="0.6" font-family="Roboto Mono, monospace" font-size="10">CAP HEIGHT</text>
-      <text :x="8" :y="xheightY - 6" fill="#666666" font-family="Roboto Mono, monospace" font-size="11">X-HEIGHT</text>
-      <text :x="8" :y="baselineY - 6" fill="#666666" font-family="Roboto Mono, monospace" font-size="11">BASELINE</text>
-      <text :x="8" :y="descenderY - 6" fill="#666666" opacity="0.6" font-family="Roboto Mono, monospace" font-size="10">DESCENDER</text>
+      <!-- Guide labels (pastel muted) -->
+      <text :x="12" :y="ascenderY - 6" fill="#C4A882" opacity="0.7" font-family="Roboto Mono, monospace" font-size="9">ASCENDER</text>
+      <text :x="12" :y="capHeightY - 6" fill="#C4A882" opacity="0.7" font-family="Roboto Mono, monospace" font-size="9">CAP HEIGHT</text>
+      <text :x="12" :y="xheightY - 6" fill="#C4A882" opacity="0.8" font-family="Roboto Mono, monospace" font-size="9">X-HEIGHT</text>
+      <text :x="12" :y="baselineY - 6" fill="#C4A882" opacity="0.8" font-family="Roboto Mono, monospace" font-size="9">BASELINE</text>
+      <text :x="12" :y="descenderY - 6" fill="#C4A882" opacity="0.7" font-family="Roboto Mono, monospace" font-size="9">DESCENDER</text>
     </svg>
 
-    <!-- Central specimen character using true variable font settings -->
+    <!-- Central specimen character -->
     <div
       class="select-none leading-none flex items-center justify-center"
       :style="{
-        color: '#FFFFFF',
+        color: characterColor,
         opacity: fontStore.characterOpacity,
         fontSize: charSize + 'px',
         fontFamily: '\'Roboto Flex\', sans-serif',
         fontVariationSettings: fontStore.fontVariationSettings,
-        transition: fontStore.isAnimating ? 'none' : 'font-variation-settings 0.1s ease, opacity 0.3s ease'
+        transition: fontStore.isAnimating ? 'none' : 'font-variation-settings 0.15s ease-out, opacity 0.3s ease, color 0.5s ease'
       }"
     >
       {{ fontStore.character }}
@@ -58,13 +48,24 @@ import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useFontStore } from '~/stores/fontStore'
 
 const fontStore = useFontStore()
+const canvasRef = ref<HTMLElement | null>(null)
 
 const containerWidth = ref(800)
 const containerHeight = ref(700)
 
-const charSize = computed(() => Math.min(containerWidth.value, containerHeight.value) * 0.65)
+const charSize = computed(() => Math.min(containerWidth.value, containerHeight.value) * 0.6)
 
-// Guide lines: calculated proportionally to UPM matches in LabStats
+// Character color shifts based on axis values — from peach to babyblue
+const characterColor = computed(() => {
+  // Map weight (100-1000) to a hue shift between warm and cool pastel
+  const weightRatio = (fontStore.weight - 100) / 900
+  const r = Math.round(255 - weightRatio * 100)
+  const g = Math.round(174 + weightRatio * 36)
+  const b = Math.round(157 + weightRatio * 93)
+  return `rgb(${r}, ${g}, ${b})`
+})
+
+// Guide lines: calculated proportionally
 const baselineY = computed(() => containerHeight.value * 0.72)
 const ascenderY = computed(() => baselineY.value - charSize.value * 0.75)
 const capHeightY = computed(() => baselineY.value - charSize.value * 0.70)
@@ -75,7 +76,7 @@ const descenderY = computed(() => baselineY.value + charSize.value * 0.25)
 let resizeObserver: ResizeObserver | null = null
 
 onMounted(() => {
-  const el = document.querySelector('.lab-canvas-root') as HTMLElement
+  const el = canvasRef.value
   if (el) {
     containerWidth.value = el.clientWidth
     containerHeight.value = el.clientHeight
