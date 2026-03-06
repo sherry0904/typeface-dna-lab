@@ -6,7 +6,7 @@
       <NuxtLink to="/" class="font-mono text-charcoal/50 text-xs tracking-widest uppercase hover:text-peach transition-colors font-bold">
         ← 首頁
       </NuxtLink>
-      <span class="font-bold text-peach tracking-widest text-xs uppercase">T-DNA Profiler</span>
+      <span class="font-bold text-peach tracking-widest text-xs uppercase">字型 MBTI</span>
       <NuxtLink to="/insitu" class="font-mono text-charcoal/50 text-xs tracking-widest uppercase hover:text-peach transition-colors font-bold">
         分享卡 →
       </NuxtLink>
@@ -76,7 +76,7 @@ import { ref, computed } from 'vue'
 import { useFontStore } from '~/stores/fontStore'
 
 useHead({
-  title: 'T-DNA Profiler — Typeface DNA Lab',
+  title: '字型 MBTI — Typeface DNA Lab',
 })
 
 const fontStore = useFontStore()
@@ -101,7 +101,7 @@ const decodingSlots = ref([
   { char: '?', resolved: false },
   { char: '?', resolved: false },
 ])
-const decodingText = ref('[ 正在解碼你的 T-DNA... ]')
+const decodingText = ref('[ 正在解碼你的字型人格... ]')
 
 function onQuestionAnswered() {
   isBouncing.value = true
@@ -123,7 +123,7 @@ function onQuizComplete() {
     { char: '?', resolved: false },
     { char: '?', resolved: false },
   ]
-  decodingText.value = '[ 正在解碼你的 T-DNA... ]'
+  decodingText.value = '[ 正在解碼你的字型人格... ]'
 
   // Scramble effect — rapid random letters before resolving
   const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -146,7 +146,7 @@ function onQuizComplete() {
       if (i === 1) decodingText.value = '[ 分析人格維度中... ]'
       if (i === 2) decodingText.value = '[ 即將解鎖完成... ]'
       if (i === 3) {
-        decodingText.value = '[ T-DNA 解碼完成！ ]'
+        decodingText.value = '[ 解碼完成！ ]'
         clearInterval(scrambleInterval)
       }
     }, delay)

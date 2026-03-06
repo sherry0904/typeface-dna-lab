@@ -3,7 +3,7 @@
     
     <!-- Header + Progress -->
     <div class="text-center mb-4">
-      <h2 class="text-2xl font-black text-charcoal tracking-tight mb-4">T-DNA 測驗</h2>
+      <h2 class="text-2xl font-black text-charcoal tracking-tight mb-4">字型 MBTI</h2>
       
       <!-- Progress Dots -->
       <div class="flex justify-center gap-3">

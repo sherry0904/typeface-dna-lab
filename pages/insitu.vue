@@ -6,7 +6,7 @@
       <NuxtLink to="/lab" class="font-mono text-charcoal/50 text-xs tracking-widest uppercase hover:text-peach transition-colors font-bold">
         ← 重新測驗
       </NuxtLink>
-      <span class="font-bold text-peach tracking-widest text-xs uppercase">你的 T-DNA 身分卡</span>
+      <span class="font-bold text-peach tracking-widest text-xs uppercase">你的字型人格卡</span>
       <span></span>
     </header>
 
@@ -25,7 +25,7 @@
           <!-- Top section: T-DNA code + title -->
           <div class="pt-10 px-8 text-center relative z-10">
             <p class="text-xs font-black uppercase tracking-[0.3em] mb-5 text-white/90"
-               style="text-shadow: 0 1px 4px rgba(0,0,0,0.3)">T-DNA PROFILER</p>
+               style="text-shadow: 0 1px 4px rgba(0,0,0,0.3)">字型 MBTI</p>
             
             <!-- T-DNA Code badges -->
             <div class="flex justify-center gap-3 mb-6">
@@ -76,7 +76,7 @@
 
       <!-- Actions panel -->
       <div class="flex flex-col gap-4 w-64">
-        <h3 class="text-xl font-black text-charcoal mb-2">分享你的 T-DNA</h3>
+        <h3 class="text-xl font-black text-charcoal mb-2">分享你的字型人格</h3>
         <p class="text-sm text-charcoal/50 leading-relaxed">
           把你的字體人格卡片下載下來，分享給朋友看看他們是哪種類型！
         </p>
@@ -128,7 +128,7 @@ import { ref, computed } from 'vue'
 import { useFontStore } from '~/stores/fontStore'
 
 useHead({
-  title: 'T-DNA 身分卡 — Typeface DNA Lab',
+  title: '字型人格卡 — Typeface DNA Lab',
 })
 
 const fontStore = useFontStore()
@@ -211,7 +211,7 @@ async function downloadCard() {
     })
     
     const link = document.createElement('a')
-    link.download = `T-DNA_${tDNACode.value}.png`
+    link.download = `字型MBTI_${tDNACode.value}.png`
     link.href = dataUrl
     link.click()
   } catch (e) {

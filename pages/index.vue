@@ -32,7 +32,7 @@
       
       <div class="text-center">
         <p class="font-bold text-peach tracking-widest text-xs uppercase mb-2">Discover Your Typeface</p>
-        <h1 class="text-3xl font-black text-charcoal mb-4">T-DNA Profiler</h1>
+        <h1 class="text-3xl font-black text-charcoal mb-4">字型 MBTI</h1>
         <p class="text-charcoal/60 text-sm leading-relaxed font-medium">如果你是一種字型，會長什麼樣子？<br/>輸入代表你的英文字母，開始分析你的性格 DNA。</p>
       </div>
 

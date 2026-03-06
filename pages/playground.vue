@@ -4,7 +4,7 @@
     <!-- Top nav -->
     <header class="relative z-20 flex items-center justify-between px-8 py-4 shrink-0">
       <NuxtLink to="/lab" class="font-mono text-charcoal/50 text-xs tracking-widest uppercase hover:text-peach transition-colors font-bold">
-        ← T-DNA 測驗
+        ← 字型 MBTI
       </NuxtLink>
       <span class="font-bold text-peach tracking-widest text-xs uppercase">Variable Font Playground</span>
       <NuxtLink to="/insitu" class="font-mono text-charcoal/50 text-xs tracking-widest uppercase hover:text-peach transition-colors font-bold">

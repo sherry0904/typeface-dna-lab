@@ -3,7 +3,7 @@
     
     <!-- T-DNA Code Display -->
     <div class="text-center mb-6">
-      <p class="text-xs font-bold text-charcoal/40 uppercase tracking-widest mb-4">Your T-DNA</p>
+      <p class="text-xs font-bold text-charcoal/40 uppercase tracking-widest mb-4">你的字型人格</p>
       
       <!-- Big T-DNA Code Badges -->
       <div class="flex justify-center gap-3 mb-4">
@@ -21,7 +21,7 @@
       <h2 class="text-3xl font-black text-charcoal mb-1" style="animation: fadeUp 0.8s 0.6s both ease-out">
         {{ profile.title }}
       </h2>
-      <p class="text-sm text-charcoal/40 font-bold" style="animation: fadeUp 0.8s 0.8s both ease-out">T-DNA: {{ tDNACode }}</p>
+      <p class="text-sm text-charcoal/40 font-bold" style="animation: fadeUp 0.8s 0.8s both ease-out">字型 MBTI: {{ tDNACode }}</p>
     </div>
 
     <!-- Personality Description -->
