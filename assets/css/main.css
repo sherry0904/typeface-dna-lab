@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:wght,wdth,opsz,GRAD,slnt@100..1000,25..151,8..144,-200..150,-10..0&family=Roboto+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:wght,wdth,opsz,GRAD,slnt@100..1000,25..151,8..144,-200..150,-10..0&family=Roboto+Mono:wght@400;700&family=Noto+Sans+TC:wght@400..900&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -9,7 +9,7 @@
 html, body {
   background-color: #FDFAF5; /* cream */
   color: #2D2D2D; /* charcoal */
-  font-family: 'Roboto Flex', sans-serif;
+  font-family: 'Roboto Flex', 'Inter', 'Noto Sans TC', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;

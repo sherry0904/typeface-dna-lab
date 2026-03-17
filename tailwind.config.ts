@@ -20,7 +20,7 @@ export default {
         offwhite: '#FFFFFF',    // Highlights
       },
       fontFamily: {
-        sans: ['"Roboto Flex"', 'Inter', 'sans-serif'],
+        sans: ['"Roboto Flex"', 'Inter', '"Noto Sans TC"', 'sans-serif'],
         mono: ['"Roboto Mono"', 'monospace'],
       },
       boxShadow: {

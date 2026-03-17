@@ -18,7 +18,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Roboto+Flex:wght,wdth,opsz,GRAD,slnt@100..1000,25..151,8..144,-200..150,-10..0&family=Roboto+Mono:wght@400;700&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Roboto+Flex:wght,wdth,opsz,GRAD,slnt@100..1000,25..151,8..144,-200..150,-10..0&family=Roboto+Mono:wght@400;700&family=Noto+Sans+TC:wght@400..900&display=swap'
         }
       ]
     }
